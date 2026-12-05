@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: hubb-jewellery
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2
+    disk:
+      name: hubb-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: DB_PATH
+        value: /data/hubb.db
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_USER
+        value: hubb_owner
+      - key: ADMIN_PASS
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false

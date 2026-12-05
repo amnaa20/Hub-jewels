@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} | حب{% endblock %}
+{% block content %}
+<div class="wrap"><div class="empty"><div class="big urdu" style="color:var(--gold)">{{ code }}</div><h2>{{ msg }}</h2><a class="btn" href="{{ url_for('home') }}">Back home</a></div></div>
+{% endblock %}

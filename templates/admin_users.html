@@ -1,0 +1,10 @@
+{% extends "admin_base.html" %}
+{% block title %}Customers | حب{% endblock %}
+{% block admin %}
+<h1>Customers</h1>
+<div class="scroll-x"><table class="tbl">
+  <tr><th>Name</th><th>Email</th><th>Phone</th><th>City</th><th>Sign-in</th><th>Joined</th></tr>
+  {% for u in users %}<tr><td><b>{{ u.name }}</b></td><td>{{ u.email }}</td><td>{{ u.phone or '' }}</td><td>{{ u.city or '' }}</td><td>{{ 'Google' if u.google_id else 'Email' }}</td><td><small>{{ u.created|pretty }}</small></td></tr>
+  {% else %}<tr><td colspan="6" style="text-align:center;color:var(--muted)">No customers yet.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

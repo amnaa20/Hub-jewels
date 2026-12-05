@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Log in | حب{% endblock %}
+{% block content %}
+<div class="wrap"><div class="panel narrow rv">
+  <h1>Welcome back</h1>
+  <p style="color:var(--muted);margin-top:0">Log in to see your orders and check out faster.</p>
+  {% if google_id %}
+  <div id="g_id_onload" data-client_id="{{ google_id }}" data-callback="hubbGoogle" data-auto_prompt="false"></div>
+  <div class="g_id_signin" data-type="standard" data-shape="pill" data-size="large" data-width="340" data-text="continue_with"></div>
+  <div class="or">or use email</div>
+  {% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>Email</label><input type="email" name="email" required autocomplete="email">
+    <label>Password</label><input type="password" name="password" required autocomplete="current-password">
+    <button class="btn block" style="margin-top:22px">Log in</button>
+  </form>
+  <p style="text-align:center;margin-bottom:0">New here? <a href="{{ url_for('signup', next=request.args.get('next')) }}" style="color:var(--plum2);font-weight:700">Create an account</a></p>
+</div></div>
+{% endblock %}
+{% block scripts %}{% if google_id %}<script src="https://accounts.google.com/gsi/client" async defer></script>{% endif %}{% endblock %}

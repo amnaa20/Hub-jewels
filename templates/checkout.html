@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Checkout | حب{% endblock %}
+{% block content %}
+<section style="padding-top:26px"><div class="wrap" style="max-width:640px">
+  <h1>Checkout</h1>
+  <p style="color:var(--muted)">Cash on delivery. After you place the order, WhatsApp opens with your details so we can confirm with you.</p>
+  {% if not me %}<p><a href="{{ url_for('login', next='/checkout') }}" style="color:var(--plum2);font-weight:600;border-bottom:2px solid var(--gold)">Log in</a> to save your details and see your order history.</p>{% endif %}
+  <form class="panel" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>Full name</label><input type="text" name="name" required value="{{ me.name if me else '' }}">
+    <label>Phone / WhatsApp number</label><input type="tel" name="phone" required placeholder="0321 3710459" inputmode="tel" value="{{ me.phone if me and me.phone else '' }}">
+    <label>City</label><input type="text" name="city" required value="{{ me.city if me and me.city else '' }}">
+    <label>Full address</label><textarea name="address" required placeholder="House, street, area"></textarea>
+    <label>Email (optional)</label><input type="email" name="email" value="{{ me.email if me else '' }}">
+    <label>Note (optional)</label><input type="text" name="note" placeholder="Gift message, delivery time…">
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+    {% for i in items %}<div style="display:flex;justify-content:space-between;margin:6px 0"><span>{{ i.p.name }} × {{ i.qty }}</span><b>{{ i.line|money }}</b></div>{% endfor %}
+    <div style="display:flex;justify-content:space-between;font-size:20px;margin:14px 0 20px"><b>Total</b><b style="color:var(--plum)">{{ total|money }}</b></div>
+    <button class="btn gold block">Place order</button>
+  </form>
+</div></section>
+{% endblock %}

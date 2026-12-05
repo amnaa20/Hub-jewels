@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="wrap" style="padding-top:12px;padding-bottom:30px">
+  <div class="admin-nav">
+    <a class="chip {{ 'on' if request.endpoint=='admin' }}" href="{{ url_for('admin') }}">Dashboard</a>
+    <a class="chip {{ 'on' if request.endpoint in ('admin_orders','admin_order') }}" href="{{ url_for('admin_orders') }}">Orders</a>
+    <a class="chip {{ 'on' if request.endpoint in ('admin_products','admin_product') }}" href="{{ url_for('admin_products') }}">Products</a>
+    <a class="chip {{ 'on' if request.endpoint=='admin_users' }}" href="{{ url_for('admin_users') }}">Customers</a>
+    <a class="chip {{ 'on' if request.endpoint=='admin_settings' }}" href="{{ url_for('admin_settings') }}">Settings</a>
+    <form method="post" action="{{ url_for('admin_logout') }}" style="margin:0"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="chip" style="cursor:pointer">Log out</button></form>
+  </div>
+  {% block admin %}{% endblock %}
+</div>
+{% endblock %}

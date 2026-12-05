@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Create account | حب{% endblock %}
+{% block content %}
+<div class="wrap"><div class="panel narrow rv">
+  <h1>Join حب</h1>
+  <p style="color:var(--muted);margin-top:0">Save your details, track orders and get early access to new designs.</p>
+  {% if google_id %}
+  <div id="g_id_onload" data-client_id="{{ google_id }}" data-callback="hubbGoogle" data-auto_prompt="false"></div>
+  <div class="g_id_signin" data-type="standard" data-shape="pill" data-size="large" data-width="340" data-text="signup_with"></div>
+  <div class="or">or sign up with email</div>
+  {% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>Full name</label><input type="text" name="name" required autocomplete="name">
+    <label>Email</label><input type="email" name="email" required autocomplete="email">
+    <label>Password (6+ characters)</label><input type="password" name="password" minlength="6" required autocomplete="new-password">
+    <div class="row"><div><label>Phone</label><input type="tel" name="phone"></div><div><label>City</label><input type="text" name="city"></div></div>
+    <button class="btn gold block" style="margin-top:22px">Create account</button>
+  </form>
+  <p style="text-align:center;margin-bottom:0">Already registered? <a href="{{ url_for('login') }}" style="color:var(--plum2);font-weight:700">Log in</a></p>
+</div></div>
+{% endblock %}
+{% block scripts %}{% if google_id %}<script src="https://accounts.google.com/gsi/client" async defer></script>{% endif %}{% endblock %}

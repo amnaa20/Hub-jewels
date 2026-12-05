@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "_card.html" import card %}
+{% block title %}{{ p.name }} | حب{% endblock %}
+{% block content %}
+<div class="wrap">
+  <nav class="crumbs"><a href="{{ url_for('home') }}">Home</a> › <a href="{{ url_for('shop', cat=p.category) }}">{{ p.category }}</a> › <span>{{ p.name }}</span></nav>
+  <div class="pd">
+    <div class="big rv" data-zoom>
+      <img src="{{ pimg(p) }}" alt="{{ p.name }}" width="800" height="800" referrerpolicy="no-referrer" data-fb="{{ pfallback(p) }}">
+      <button class="wish xl" type="button" data-wish="{{ p.id }}" aria-label="Save" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 8 3.4 4.8 6.6 4.5c2-.2 3.7.9 5.4 3 1.7-2.1 3.4-3.2 5.4-3 3.2.3 4.9 3.5 3.8 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg></button>
+      <span class="zhint">Tap to zoom</span>
+    </div>
+    <div class="rv">
+      <div class="cat-n" style="color:var(--gold);letter-spacing:.2em;font-size:12px;font-weight:700;text-transform:uppercase">{{ p.category }}</div>
+      <h1>{{ p.name }}</h1>
+      <div class="p">{{ p.price|money }}{% if p.old_price %} <s style="font-size:16px;color:var(--muted);font-weight:400">{{ p.old_price|money }}</s> <span class="tag sale" style="position:static;display:inline-block;vertical-align:middle">{{ (p.old_price - p.price) * 100 // p.old_price }}% off</span>{% endif %}</div>
+      {% if p.stock <= 0 %}<span class="stock out"><i></i>Out of stock</span>
+      {% elif p.stock <= 3 %}<span class="stock low"><i></i>Only {{ p.stock }} left, order soon</span>
+      {% else %}<span class="stock"><i></i>In stock ({{ p.stock }} available)</span>{% endif %}
+      <p style="margin:18px 0;color:#4d3b43">{{ p.description }}</p>
+      {% if p.stock > 0 %}
+      <div class="row" style="align-items:center;flex-wrap:nowrap">
+        <div class="qty" style="flex:0 0 auto"><button type="button" data-step="-">−</button><input id="q" type="number" value="1" min="1" max="{{ p.stock }}" readonly><button type="button" data-step="+">+</button></div>
+        <button class="btn gold" data-add="{{ p.id }}" data-qty-input="#q">Add to cart</button>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn block" type="button" data-buy="{{ p.id }}" data-qty-input="#q">Buy now</button>
+      </div>
+      {% else %}<button class="btn block" disabled style="opacity:.4">Sold out</button>{% endif %}
+      <div class="row" style="margin-top:12px">
+        <a class="btn wa block" href="{{ ask }}" target="_blank" rel="noopener">Order on WhatsApp</a>
+        <button class="btn ghost" type="button" data-share="{{ p.name }}" style="flex:0 0 auto">Share</button>
+      </div>
+      <div class="perks"><div><b>🚚</b>Cash on delivery</div><div><b>🎁</b>Gift box included</div><div><b>💬</b>WhatsApp confirm</div></div>
+    </div>
+  </div>
+  {% if more %}
+  <section style="padding-bottom:10px"><div class="sec-h"><h2>You may also love</h2></div></section>
+  {% endif %}
+</div>
+{% if more %}
+<div class="rail" tabindex="0" style="padding-bottom:30px"><div class="rail-in">{% for m in more %}{{ card(m, true) }}{% endfor %}</div></div>
+{% endif %}
+{% endblock %}

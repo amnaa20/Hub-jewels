@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4a1d33">
+<meta name="csrf" content="{{ csrf }}">
+<meta name="description" content="حب Jewellery: necklaces, rings, earrings, bracelets and bridal sets. Cash on delivery across Pakistan, confirmed on WhatsApp.">
+<title>{% block title %}حب | Jewellery{% endblock %}</title>
+<script>try{if(sessionStorage.getItem('hubbIntro'))document.documentElement.classList.add('nointro');sessionStorage.setItem('hubbIntro','1')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ asset('css/style.css') }}">
+{% block head %}{% endblock %}
+</head>
+<body>
+<div class="curtain" aria-hidden="true"><i></i><i></i><b>حب</b></div>
+<div class="toast" role="status"></div>
+
+{% macro ico(name) %}
+{% if name=='home' %}<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+{% elif name=='shop' %}<svg viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18M15 3l-3 18" opacity=".5"/></svg>
+{% elif name=='cart' %}<svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg>
+{% elif name=='user' %}<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+{% elif name=='search' %}<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+{% elif name=='heart' %}<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 8 3.4 4.8 6.6 4.5c2-.2 3.7.9 5.4 3 1.7-2.1 3.4-3.2 5.4-3 3.2.3 4.9 3.5 3.8 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg>
+{% elif name=='wa' %}<svg viewBox="0 0 24 24" class="fill"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.5A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.2 15l-.3-.18-3.1.9.9-3-.2-.3A8.1 8.1 0 0 1 12.04 3.8zM8.6 7.6c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.5 1 3 .8 3.5.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4l-.5-.3-1.8-.9c-.3-.1-.5-.1-.7.1l-.8 1c-.1.2-.3.2-.6.1a6.6 6.6 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.5-.6-.5z"/></svg>
+{% endif %}
+{% endmacro %}
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="{{ url_for('home') }}"><span class="urdu">حب</span><small>Jewellery</small></a>
+    <nav class="nav-d">
+      <a href="{{ url_for('home') }}" class="{{ 'on' if request.endpoint=='home' }}">Home</a>
+      <a href="{{ url_for('shop') }}" class="{{ 'on' if request.endpoint=='shop' and not request.args.get('cat') }}">Shop</a>
+      <a href="{{ url_for('shop', cat='Necklaces') }}">Necklaces</a>
+      <a href="{{ url_for('shop', cat='Earrings') }}">Earrings</a>
+      <a href="{{ url_for('shop', cat='Sets') }}">Bridal</a>
+      {% if is_admin %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}
+    </nav>
+    <div class="icons">
+      <button class="ib" type="button" data-search aria-label="Search">{{ ico('search') }}</button>
+      <a class="ib" href="{{ url_for('wishlist') }}" aria-label="Saved items">{{ ico('heart') }}<span class="badge wish-badge" hidden>0</span></a>
+      <a class="ib hide-m" href="{{ url_for('account') if me else url_for('login') }}" aria-label="Account">{{ ico('user') }}</a>
+      <a class="ib" href="{{ url_for('cart') }}" aria-label="Cart">{{ ico('cart') }}<span class="badge cart-badge" {% if not cart_count %}hidden{% endif %}>{{ cart_count }}</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="sov" hidden>
+  <div class="sbox">
+    <div class="srow">
+      <span class="sico">{{ ico('search') }}</span>
+      <input id="sq" type="search" placeholder="Search rings, pearls, bridal…" autocomplete="off" enterkeyhint="search">
+      <button type="button" class="sx" data-search-close aria-label="Close">✕</button>
+    </div>
+    <div id="sres" class="sres"></div>
+    <div class="sqk">
+      {% for c in ['Necklaces','Rings','Earrings','Bracelets','Sets'] %}<a class="chip" href="{{ url_for('shop', cat=c) }}">{{ c }}</a>{% endfor %}
+    </div>
+  </div>
+</div>
+
+<main>
+  {% with msgs = get_flashed_messages() %}{% if msgs %}<div class="wrap">{% for m in msgs %}<div class="flash">{{ m }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-g">
+      <div>
+        <div class="urdu">حب</div>
+        <p style="max-width:40ch">Handpicked jewellery for the moments that matter. Cash on delivery across Pakistan. Every order is confirmed personally on WhatsApp.</p>
+        <a class="btn wa sm" href="{{ fab_wa }}" target="_blank" rel="noopener">{{ ico('wa') }} Chat on WhatsApp</a>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        {% for c in ['Necklaces','Rings','Earrings','Bracelets','Sets'] %}<a href="{{ url_for('shop', cat=c) }}">{{ c }}</a>{% endfor %}
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="{{ url_for('cart') }}">My cart</a>
+        <a href="{{ url_for('wishlist') }}">Saved items</a>
+        <a href="{{ url_for('login') }}">My account</a>
+        <a href="{{ url_for('admin_login') }}">Owner login</a>
+      </div>
+    </div>
+    <small>© {{ 2026 }} حب. All rights reserved.</small>
+  </div>
+</footer>
+
+<a class="fab" href="{{ fab_wa }}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{{ ico('wa') }}</a>
+
+<nav class="tabbar">
+  <a href="{{ url_for('home') }}" class="{{ 'on' if request.endpoint=='home' }}">{{ ico('home') }}Home</a>
+  <a href="{{ url_for('shop') }}" class="{{ 'on' if request.endpoint in ('shop','product') }}">{{ ico('shop') }}Shop</a>
+  <a href="{{ url_for('wishlist') }}" class="{{ 'on' if request.endpoint=='wishlist' }}">{{ ico('heart') }}Saved<span class="badge wish-badge" hidden>0</span></a>
+  <a href="/cart" class="{{ 'on' if request.endpoint in ('cart','checkout') }}">{{ ico('cart') }}Cart<span class="badge cart-badge" {% if not cart_count %}hidden{% endif %}>{{ cart_count }}</span></a>
+  <a href="{{ url_for('account') if me else url_for('login') }}" class="{{ 'on' if request.endpoint in ('account','login','signup') }}">{{ ico('user') }}{{ 'Me' if me else 'Login' }}</a>
+</nav>
+
+{% block scripts %}{% endblock %}
+<script src="{{ asset('js/app.js') }}"></script>
+</body>
+</html>

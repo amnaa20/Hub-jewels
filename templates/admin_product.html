@@ -1,0 +1,22 @@
+{% extends "admin_base.html" %}
+{% block title %}{{ 'Edit' if p else 'New' }} product | حب{% endblock %}
+{% block admin %}
+<h1>{{ 'Edit product' if p else 'Add product' }}</h1>
+<form class="panel" method="post" enctype="multipart/form-data" style="max-width:640px">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>Name</label><input type="text" name="name" required value="{{ p.name if p else '' }}">
+  <div class="row">
+    <div><label>Category</label><input type="text" name="category" list="cats" required value="{{ p.category if p else 'Rings' }}"><datalist id="cats"><option>Necklaces<option>Rings<option>Earrings<option>Bracelets<option>Sets</datalist></div>
+    <div><label>Stock (quantity)</label><input type="number" name="stock" min="0" required value="{{ p.stock if p else 10 }}"></div>
+  </div>
+  <div class="row">
+    <div><label>Price</label><input type="number" name="price" min="0" required value="{{ p.price if p else '' }}"></div>
+    <div><label>Old price (optional, shows Sale)</label><input type="number" name="old_price" min="0" value="{{ p.old_price if p and p.old_price else '' }}"></div>
+  </div>
+  <label>Description</label><textarea name="description">{{ p.description if p else '' }}</textarea>
+  <label>Upload image</label><input type="file" name="image_file" accept="image/*">
+  <label>…or image link (https://…)</label><input type="text" name="image_url" placeholder="Leave empty to keep current image">
+  <label style="display:flex;gap:10px;align-items:center;margin-top:18px"><input type="checkbox" name="featured" {{ 'checked' if p and p.featured }} style="width:20px;height:20px"> Show on home page</label>
+  <button class="btn gold block" style="margin-top:22px">Save product</button>
+</form>
+{% endblock %}

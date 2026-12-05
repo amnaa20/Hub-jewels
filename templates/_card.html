@@ -1,0 +1,21 @@
+{% macro card(p, rail=false) %}
+{% set pct = ((p.old_price - p.price) * 100 // p.old_price) if p.old_price else 0 %}
+<article class="card{{ ' in-rail' if rail else ' rv' }}">
+  <a href="{{ url_for('product', slug=p.slug) }}" class="cl">
+    <div class="im">
+      <img src="{{ pimg(p) }}" alt="{{ p.name }}" loading="lazy" decoding="async" width="400" height="400" referrerpolicy="no-referrer" data-fb="{{ pfallback(p) }}">
+      <span class="glare"></span>
+      {% if p.stock <= 0 %}<span class="tag out">Sold out</span>
+      {% elif p.stock <= 3 %}<span class="tag low">Only {{ p.stock }} left</span>
+      {% elif pct %}<span class="tag sale">{{ pct }}% off</span>{% endif %}
+    </div>
+    <div class="info">
+      <div class="cat-n">{{ p.category }}</div>
+      <h3>{{ p.name }}</h3>
+      <div class="price">{{ p.price|money }}{% if p.old_price %}<s>{{ p.old_price|money }}</s>{% endif %}</div>
+    </div>
+  </a>
+  <button class="wish" type="button" data-wish="{{ p.id }}" aria-label="Save {{ p.name }}" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.7 8 3.4 4.8 6.6 4.5c2-.2 3.7.9 5.4 3 1.7-2.1 3.4-3.2 5.4-3 3.2.3 4.9 3.5 3.8 6.7-1.7 4.7-9.2 9.3-9.2 9.3z"/></svg></button>
+  <button class="add" data-add="{{ p.id }}" aria-label="Add {{ p.name }} to cart" {% if p.stock <= 0 %}disabled{% endif %}>+</button>
+</article>
+{% endmacro %}

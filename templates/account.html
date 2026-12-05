@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}My account | حب{% endblock %}
+{% block content %}
+<section style="padding-top:26px"><div class="wrap" style="max-width:720px">
+  <h1>Hello, {{ me.name.split(' ')[0] }} ✦</h1>
+  <p style="color:var(--muted);margin-top:0">{{ me.email }}</p>
+  <form class="panel rv" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <h3>My details</h3>
+    <label>Name</label><input type="text" name="name" value="{{ me.name }}">
+    <div class="row"><div><label>Phone</label><input type="tel" name="phone" value="{{ me.phone or '' }}"></div><div><label>City</label><input type="text" name="city" value="{{ me.city or '' }}"></div></div>
+    <button class="btn" style="margin-top:20px">Save</button>
+  </form>
+  <h2 style="margin-top:34px">My orders</h2>
+  {% for o in orders %}
+  <a class="line rv" href="{{ url_for('order_done', oid=o.id) }}" style="grid-template-columns:1fr auto">
+    <div><b>Order #{{ o.id }}</b><br><small style="color:var(--muted)">{{ o.created|pretty }}</small></div>
+    <div style="text-align:right"><b>{{ o.total|money }}</b><br><span class="status {{ o.status }}">{{ o.status }}</span></div>
+  </a>
+  {% else %}<div class="empty" style="padding:30px"><p>No orders yet.</p><a class="btn" href="{{ url_for('shop') }}">Shop now</a></div>{% endfor %}
+  <form method="post" action="{{ url_for('logout') }}" style="margin-top:24px"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn ghost">Log out</button></form>
+</div></section>
+{% endblock %}

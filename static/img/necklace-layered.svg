@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<defs>
+<linearGradient id="bgly" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe4f2"/><stop offset="1" stop-color="#d9c3e3"/></linearGradient>
+<linearGradient id="goldly" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e3a1"/><stop offset=".5" stop-color="#c9a24b"/><stop offset="1" stop-color="#8f6a22"/></linearGradient>
+<radialGradient id="pearlly" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#f3e6dc"/><stop offset="1" stop-color="#cdb7a6"/></radialGradient>
+<radialGradient id="gemly" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#ffd9e6"/><stop offset=".5" stop-color="#e0507f"/><stop offset="1" stop-color="#8d1e4a"/></radialGradient>
+<radialGradient id="glowly" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id="shly" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#4a1d33" flood-opacity=".28"/></filter>
+</defs>
+<rect width="600" height="600" fill="url(#bgly)"/><rect width="600" height="600" fill="url(#glowly)"/>
+<g filter="url(#shly)"><path d="M130 160 Q300 330 470 160" fill="none" stroke="url(#goldly)" stroke-width="5"/><path d="M150 160 Q300 400 450 160" fill="none" stroke="url(#goldly)" stroke-width="5"/><path d="M170 160 Q300 470 430 160" fill="none" stroke="url(#goldly)" stroke-width="5"/><circle cx="435.9" cy="230.3" r="12" fill="url(#pearlly)"/><circle cx="412.8" cy="275.3" r="12" fill="url(#pearlly)"/><circle cx="380.6" cy="310.2" r="12" fill="url(#pearlly)"/><circle cx="342.0" cy="332.4" r="12" fill="url(#pearlly)"/><circle cx="300.0" cy="340.0" r="12" fill="url(#pearlly)"/><circle cx="258.0" cy="332.4" r="12" fill="url(#pearlly)"/><circle cx="219.4" cy="310.2" r="12" fill="url(#pearlly)"/><circle cx="187.2" cy="275.3" r="12" fill="url(#pearlly)"/><circle cx="164.1" cy="230.3" r="12" fill="url(#pearlly)"/><circle cx="300" cy="470" r="22" fill="url(#pearlly)"/></g></svg>

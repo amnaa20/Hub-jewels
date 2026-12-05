@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Your cart | حب{% endblock %}
+{% block content %}
+<section style="padding-top:26px"><div class="wrap">
+  <h1>Your cart</h1>
+  {% if items %}
+    {% for i in items %}
+    <form class="line rv" method="post" action="{{ url_for('cart_update') }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="id" value="{{ i.p.id }}">
+      <img src="{{ pimg(i.p) }}" alt="" referrerpolicy="no-referrer" data-fb="{{ pfallback(i.p) }}">
+      <div>
+        <a href="{{ url_for('product', slug=i.p.slug) }}"><b>{{ i.p.name }}</b></a>
+        <div class="price">{{ i.p.price|money }}</div>
+        <div class="qty" data-auto style="margin-top:6px"><button type="button" data-step="-">−</button><input name="qty" type="number" value="{{ i.qty }}" min="1" max="{{ i.p.stock }}" readonly><button type="button" data-step="+">+</button></div>
+      </div>
+      <div style="text-align:right"><b>{{ i.line|money }}</b><br>
+        <button class="btn ghost sm" name="remove" value="1" style="margin-top:8px">Remove</button></div>
+    </form>
+    {% endfor %}
+    <div class="sum"><div><small style="opacity:.8">Total</small><br><b>{{ total|money }}</b></div><a class="btn gold" href="{{ url_for('checkout') }}">Checkout</a></div>
+  {% else %}
+    <div class="empty"><div class="big">🛍️</div><h3>Your cart is empty</h3><p>Find something you love.</p><a class="btn" href="{{ url_for('shop') }}">Start shopping</a></div>
+  {% endif %}
+</div></section>
+{% endblock %}

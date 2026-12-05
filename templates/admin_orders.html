@@ -1,0 +1,14 @@
+{% extends "admin_base.html" %}
+{% block title %}Orders | حب{% endblock %}
+{% block admin %}
+<h1>Orders</h1>
+<div class="filters">
+  <a class="chip {{ 'on' if not st }}" href="{{ url_for('admin_orders') }}">All</a>
+  {% for s in statuses %}<a class="chip {{ 'on' if s==st }}" href="{{ url_for('admin_orders', status=s) }}">{{ s }}</a>{% endfor %}
+</div>
+<div class="scroll-x"><table class="tbl">
+  <tr><th>#</th><th>Customer</th><th>City</th><th>Total</th><th>Status</th><th>Placed</th><th></th></tr>
+  {% for o in orders %}<tr><td>{{ o.id }}</td><td><b>{{ o.name }}</b><br><small>{{ o.phone }}</small></td><td>{{ o.city }}</td><td>{{ o.total|money }}</td><td><span class="status {{ o.status }}">{{ o.status }}</span></td><td><small>{{ o.created|pretty }}</small></td><td><a class="btn sm" href="{{ url_for('admin_order', oid=o.id) }}">Open</a></td></tr>
+  {% else %}<tr><td colspan="7" style="text-align:center;color:var(--muted)">No orders here.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

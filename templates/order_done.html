@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Order placed | حب{% endblock %}
+{% block content %}
+<section><div class="wrap" style="max-width:560px;text-align:center">
+  <svg class="tick" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><path d="M30 52l14 14 27-30"/></svg>
+  <h1>Order #{{ order.id }} placed!</h1>
+  <p style="color:var(--muted)">Thank you, {{ order.name }}. Opening WhatsApp so we can confirm your order. If it does not open, tap the button below.</p>
+  <a class="btn wa block" href="{{ wa }}" data-autowa="{{ order.id }}" data-no-curtain>Send order on WhatsApp</a>
+  <p class="note"><b>Zaroori:</b> WhatsApp khulne par <b>Send</b> button dabayein, tab hi aap ke order ki details hum tak pohanchengi. Order system mein save ho chuka hai.</p>
+  <div class="panel" style="margin-top:22px;text-align:left">
+    <b>Delivering to</b><p style="margin:4px 0 14px">{{ order.name }}, {{ order.phone }}<br>{{ order.address }}, {{ order.city }}</p>
+    {% for i in items %}<div style="display:flex;justify-content:space-between;margin:6px 0"><span>{{ i.name }} × {{ i.qty }}</span><b>{{ (i.price*i.qty)|money }}</b></div>{% endfor %}
+    <div style="display:flex;justify-content:space-between;font-size:20px;margin-top:14px"><b>Total (COD)</b><b>{{ order.total|money }}</b></div>
+  </div>
+  <p><a class="btn ghost" href="{{ url_for('shop') }}" style="margin-top:18px">Continue shopping</a></p>
+</div></section>
+{% endblock %}

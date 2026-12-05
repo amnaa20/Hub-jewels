@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Owner login | حب{% endblock %}
+{% block content %}
+<div class="wrap"><div class="panel narrow rv">
+  <h1>Owner login</h1>
+  <p style="color:var(--muted);margin-top:0">Only the shop owner can manage products and orders.</p>
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>Username</label><input type="text" name="username" required autocomplete="username">
+    <label>Password</label><input type="password" name="password" required autocomplete="current-password">
+    <button class="btn block" style="margin-top:22px">Enter dashboard</button>
+  </form>
+</div></div>
+{% endblock %}

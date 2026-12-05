@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_card.html" import card %}
+{% block title %}{{ cat or 'Shop' }} | حب{% endblock %}
+{% block content %}
+<section style="padding-top:26px">
+  <div class="wrap">
+    <div class="sec-h" style="margin-bottom:6px"><h1 class="rv" style="font-size:clamp(30px,6vw,48px);margin:0">{{ cat or 'All jewellery' }}</h1><small class="muted">{{ total }} piece{{ 's' if total != 1 }}</small></div>
+    <form class="bar" method="get" id="shopf">
+      {% if cat %}<input type="hidden" name="cat" value="{{ cat }}">{% endif %}
+      <input type="search" name="q" value="{{ q }}" placeholder="Search rings, pearls, bridal…">
+      <select name="sort" onchange="this.form.submit()" style="max-width:160px">
+        <option value="new" {{ 'selected' if sort=='new' }}>Newest</option>
+        <option value="pop" {{ 'selected' if sort=='pop' }}>Popular</option>
+        <option value="low" {{ 'selected' if sort=='low' }}>Price: low to high</option>
+        <option value="high" {{ 'selected' if sort=='high' }}>Price: high to low</option>
+        <option value="az" {{ 'selected' if sort=='az' }}>Name A to Z</option>
+      </select>
+    </form>
+    <label class="tog"><input type="checkbox" form="shopf" name="stock" value="1" {{ 'checked' if instock }} onchange="this.form.submit()"><span></span> In stock only</label>
+    <div class="filters">
+      <a class="chip {{ 'on' if not cat }}" href="{{ url_for('shop', sort=sort if sort!='new' else None, stock='1' if instock else None) }}">All <em>{{ all_count }}</em></a>
+      {% for c in cats %}<a class="chip {{ 'on' if c==cat }}" href="{{ url_for('shop', cat=c, sort=sort if sort!='new' else None, stock='1' if instock else None) }}">{{ c }} <em>{{ counts[c] }}</em></a>{% endfor %}
+    </div>
+    {% if prods %}
+    <div class="grid">{% for p in prods %}{{ card(p) }}{% endfor %}</div>
+    {% if pages > 1 %}
+    <nav class="pager" aria-label="Pages">
+      {% if page > 1 %}<a class="chip" href="{{ url_for('shop', cat=cat or None, q=q or None, sort=sort if sort!='new' else None, stock='1' if instock else None, page=page-1) }}">‹ Prev</a>{% endif %}
+      {% for n in range(1, pages+1) %}<a class="chip {{ 'on' if n==page }}" href="{{ url_for('shop', cat=cat or None, q=q or None, sort=sort if sort!='new' else None, stock='1' if instock else None, page=n) }}">{{ n }}</a>{% endfor %}
+      {% if page < pages %}<a class="chip" href="{{ url_for('shop', cat=cat or None, q=q or None, sort=sort if sort!='new' else None, stock='1' if instock else None, page=page+1) }}">Next ›</a>{% endif %}
+    </nav>
+    {% endif %}
+    {% else %}
+    <div class="empty"><div class="big">💎</div><h3>Nothing found</h3><p>Try another search or category.</p><a class="btn" href="{{ url_for('shop') }}">See everything</a></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

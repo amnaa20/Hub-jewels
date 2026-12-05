@@ -1,0 +1,27 @@
+{% extends "admin_base.html" %}
+{% block title %}Dashboard | حب{% endblock %}
+{% block admin %}
+<h1>Dashboard</h1>
+{% if default_pass %}<div class="flash" style="background:#fdecea;border-color:#e8b4b0;color:#8b2a24"><b>Security:</b> you are still using the default admin password. <a href="{{ url_for('admin_settings') }}" style="text-decoration:underline">Change it now</a>.</div>{% endif %}
+<p class="muted" style="margin:0 0 14px">Orders are sent to WhatsApp <b>+{{ owner }}</b> · <a href="{{ url_for('admin_settings') }}" style="text-decoration:underline">change</a></p>
+<div class="stats">
+  <div class="stat rv"><b>{{ stats.orders }}</b><span>Orders</span></div>
+  <div class="stat rv"><b>{{ stats.pending }}</b><span>Pending</span></div>
+  <div class="stat rv"><b>{{ stats.revenue|money }}</b><span>Revenue</span></div>
+  <div class="stat rv"><b>{{ stats.products }}</b><span>Products</span></div>
+  <div class="stat rv"><b>{{ stats.low }}</b><span>Low stock</span></div>
+  <div class="stat rv"><b>{{ stats.users }}</b><span>Customers</span></div>
+</div>
+{% if lowlist %}
+<h2 style="margin-top:30px">Low stock</h2>
+<div class="scroll-x"><table class="tbl">
+  {% for p in lowlist %}<tr><td><img class="thumb" src="{{ pimg(p) }}" alt="" referrerpolicy="no-referrer" data-fb="{{ pfallback(p) }}"></td><td><b>{{ p.name }}</b><br><small>{{ p.category }}</small></td><td><span class="status {{ 'Cancelled' if p.stock<=0 else 'Pending' }}">{{ p.stock }} left</span></td><td><a class="btn sm ghost" href="{{ url_for('admin_product', pid=p.id) }}">Restock</a></td></tr>{% endfor %}
+</table></div>
+{% endif %}
+<h2 style="margin-top:30px">Recent orders</h2>
+<div class="scroll-x"><table class="tbl">
+  <tr><th>#</th><th>Customer</th><th>City</th><th>Total</th><th>Status</th><th></th></tr>
+  {% for o in recent %}<tr><td>{{ o.id }}</td><td>{{ o.name }}<br><small>{{ o.phone }}</small></td><td>{{ o.city }}</td><td>{{ o.total|money }}</td><td><span class="status {{ o.status }}">{{ o.status }}</span></td><td><a class="btn sm" href="{{ url_for('admin_order', oid=o.id) }}">Open</a></td></tr>
+  {% else %}<tr><td colspan="6" style="text-align:center;color:var(--muted)">No orders yet.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

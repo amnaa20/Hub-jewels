@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Saved items | حب{% endblock %}
+{% block content %}
+<section style="padding-top:26px"><div class="wrap">
+  <div class="sec-h"><h1 style="margin:0">Saved items</h1><small class="muted" id="wcount"></small></div>
+  <div class="grid" id="wgrid"></div>
+  <div class="empty" id="wempty" hidden><div class="big">🤍</div><h3>Nothing saved yet</h3><p>Tap the heart on any piece to keep it here.</p><a class="btn" href="{{ url_for('shop') }}">Browse jewellery</a></div>
+</div></section>
+{% endblock %}

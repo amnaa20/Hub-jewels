@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% from "_card.html" import card %}
+{% block content %}
+<section class="hero">
+  <div class="shine"></div>
+  <div class="gem g1"><svg viewBox="0 0 100 100"><defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c9"/><stop offset="1" stop-color="#c9a24b"/></linearGradient></defs><polygon points="50,6 90,36 50,94 10,36" fill="url(#a)"/><polygon points="50,6 70,36 50,94 30,36" fill="#fff" opacity=".35"/><polyline points="10,36 90,36" stroke="#fff" opacity=".6" fill="none"/></svg></div>
+  <div class="gem g2"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#e8cf8c" stroke-width="9"/><circle cx="50" cy="12" r="11" fill="#e9b7b0"/></svg></div>
+  <div class="gem g3"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#fff6ea"/><circle cx="38" cy="38" r="12" fill="#fff" opacity=".8"/></svg></div>
+  <div class="wrap hero-g">
+    <div>
+      <span class="eyebrow">New collection 2026</span>
+      <h1>Jewellery that feels like <em>love</em></h1>
+      <p>{{ total }} handpicked pieces: pearls, gold-tone and bridal sets, priced honestly. Order in a tap and we confirm with you on WhatsApp.</p>
+      <div class="cta">
+        <a class="btn gold" href="{{ url_for('shop') }}">Shop the collection</a>
+        <a class="btn ghost" href="{{ url_for('shop', cat='Sets') }}">Bridal sets</a>
+      </div>
+      <ul class="trust"><li>🚚 Cash on delivery</li><li>💬 WhatsApp confirmation</li><li>🎁 Gift box</li></ul>
+    </div>
+    {% if hero|length >= 3 %}
+    <div class="collage" aria-hidden="true">
+      {% for p in hero %}<div class="c{{ loop.index }}"><img src="{{ pimg(p) }}" alt="" loading="eager" referrerpolicy="no-referrer" data-fb="{{ pfallback(p) }}"></div>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<div class="marquee"><div>
+  {% for i in range(8) %}<span>✦ Cash on delivery</span><span>✦ WhatsApp confirmation</span><span>✦ Free gift box</span><span>✦ Easy returns</span>{% endfor %}
+</div></div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-h"><h2 class="rv">Shop by category</h2><a href="{{ url_for('shop') }}">All {{ total }}</a></div>
+    <div class="cats">
+      {% for r in rails %}
+      <a class="cat rv" href="#cat-{{ r.name|lower }}" data-jump>
+        <div class="cimg">{% if r.cover %}<img src="{{ pimg(r.cover) }}" alt="" loading="lazy" referrerpolicy="no-referrer" data-fb="{{ pfallback(r.cover) }}">{% endif %}</div>
+        <b>{{ r.name }}</b><small>{{ r.n }} pieces</small>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if featured %}
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h"><h2 class="rv">Customer favourites</h2><a href="{{ url_for('shop', sort='pop') }}">View all</a></div>
+    <div class="grid">{% for p in featured %}{{ card(p) }}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+<section class="steps-s">
+  <div class="wrap">
+    <div class="sec-h"><h2 class="rv">How ordering works</h2></div>
+    <div class="steps">
+      <div class="rv"><i>1</i><b>Pick your pieces</b><span>Add to cart and check out with your name and address.</span></div>
+      <div class="rv"><i>2</i><b>Send on WhatsApp</b><span>WhatsApp opens with your order ready. Just press Send.</span></div>
+      <div class="rv"><i>3</i><b>We confirm, you pay on delivery</b><span>We message you to confirm, then your parcel is on its way.</span></div>
+    </div>
+  </div>
+</section>
+
+{% for r in rails %}
+<section class="rail-s" id="cat-{{ r.name|lower }}" style="{{ 'background:var(--bg2)' if loop.index is even }}">
+  <div class="wrap">
+    <div class="sec-h">
+      <div><h2 class="rv">{{ r.name }}</h2><small class="muted">{{ r.prods|length }} of {{ r.n }} pieces</small></div>
+      <div class="rail-nav">
+        <button type="button" class="rn" data-rail="-1" aria-label="Previous">‹</button>
+        <button type="button" class="rn" data-rail="1" aria-label="Next">›</button>
+        <a href="{{ url_for('shop', cat=r.name) }}">View all</a>
+      </div>
+    </div>
+  </div>
+  <div class="rail" tabindex="0">
+    <div class="rail-in">
+      {% for p in r.prods %}{{ card(p, true) }}{% endfor %}
+      <a class="card more-c" href="{{ url_for('shop', cat=r.name) }}"><span>See all<br>{{ r.n }} {{ r.name|lower }}</span><i>→</i></a>
+    </div>
+  </div>
+</section>
+{% endfor %}
+
+<section>
+  <div class="wrap">
+    <div class="wa-cta rv">
+      <div><h2>Not sure what to pick?</h2><p>Message us on WhatsApp, we will help you choose, even for gifts and bridal sets.</p></div>
+      <a class="btn wa" href="{{ fab_wa }}" target="_blank" rel="noopener">Chat with us on WhatsApp</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

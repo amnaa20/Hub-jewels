@@ -1,0 +1,20 @@
+{% extends "admin_base.html" %}
+{% block title %}Order #{{ o.id }} | حب{% endblock %}
+{% block admin %}
+<h1>Order #{{ o.id }} <span class="status {{ o.status }}" style="font-size:14px;vertical-align:middle">{{ o.status }}</span></h1>
+<div class="panel" style="max-width:640px">
+  <b>Customer</b>
+  <p style="margin:4px 0 14px">{{ o.name }}<br>📞 <a href="tel:{{ o.phone }}">{{ o.phone }}</a><br>{% if o.email %}✉️ {{ o.email }}<br>{% endif %}📍 {{ o.address }}, {{ o.city }}{% if o.note %}<br>📝 {{ o.note }}{% endif %}</p>
+  <small style="color:var(--muted)">Placed {{ o.created|pretty }}</small>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+  {% for i in items %}<div style="display:flex;justify-content:space-between;margin:6px 0"><span>{{ i.name }} × {{ i.qty }}</span><b>{{ (i.price*i.qty)|money }}</b></div>{% endfor %}
+  <div style="display:flex;justify-content:space-between;font-size:20px;margin:14px 0"><b>Total (COD)</b><b>{{ o.total|money }}</b></div>
+  <a class="btn wa block" href="{{ wa_customer }}" target="_blank" rel="noopener">Ask customer to confirm on WhatsApp</a>
+  <form method="post" style="margin-top:20px">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>Update status</label>
+    <div class="row"><select name="status">{% for s in statuses %}<option {{ 'selected' if s==o.status }}>{{ s }}</option>{% endfor %}</select><button class="btn">Save</button></div>
+    <small style="color:var(--muted)">Cancelling an order puts the items back into stock.</small>
+  </form>
+</div>
+{% endblock %}

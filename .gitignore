@@ -1,0 +1,4 @@
+hubb.db
+__pycache__/
+static/uploads/*
+!static/uploads/.keep
